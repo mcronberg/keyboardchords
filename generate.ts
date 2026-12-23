@@ -15,6 +15,25 @@ const server = await createServer({
 const App = (await server.ssrLoadModule("/src/App.tsx")).default;
 const template = readFileSync("dist/index.html", "utf8");
 const urls: string[] = [];
+const notices = [
+  "react/LICENSE",
+  "react-dom/LICENSE",
+  "scheduler/LICENSE",
+  "lucide-react/LICENSE",
+  "vexflow/LICENSE",
+  "vexflow/licenses/structured-clone-es.md",
+  "vexflow/licenses/Bravura.txt",
+  "vexflow/licenses/Academico.txt",
+  "@fontsource-variable/dm-sans/LICENSE",
+  "@fontsource-variable/manrope/LICENSE",
+].map((file) => file + "\n\n" + readFileSync("node_modules/" + file, "utf8"));
+notices.push(
+  "Kawai grand piano samples · Versilian Community Sample Library\nhttps://github.com/sgossner/VCSL\nCC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+);
+writeFileSync(
+  "dist/licenses.txt",
+  notices.join("\n\n--------------------\n\n"),
+);
 for (const size of [192, 512])
   await sharp("public/icon.svg")
     .resize(size)
@@ -107,6 +126,7 @@ writeFileSync(
 );
 const files = [
   "./",
+  "licenses.txt",
   "app.webmanifest",
   "icon.svg",
   "icon-192.png",

@@ -27,6 +27,30 @@ import {
 } from "./music";
 import { Piano, Staff, play } from "./Piano";
 import pkg from "../package.json";
+const profile = "https://github.com/mcronberg";
+const repository = profile + "/keyboardchords";
+const credits = [
+  ["React, React DOM & Scheduler", "MIT", "https://react.dev/"],
+  ["VexFlow", "MIT", "https://github.com/vexflow/vexflow"],
+  ["Lucide", "ISC / MIT", "https://lucide.dev/"],
+  [
+    "structured-clone-es",
+    "ISC",
+    "https://github.com/antfu/structured-clone-es",
+  ],
+  ["Vite", "MIT", "https://vite.dev/"],
+  ["TypeScript", "Apache 2.0", "https://www.typescriptlang.org/"],
+  ["Sharp", "Apache 2.0", "https://sharp.pixelplumbing.com/"],
+  ["Playwright", "Apache 2.0", "https://playwright.dev/"],
+  ["Manrope", "OFL 1.1", "https://fontsource.org/fonts/manrope"],
+  ["DM Sans", "OFL 1.1", "https://fontsource.org/fonts/dm-sans"],
+  [
+    "Bravura & Academico",
+    "OFL 1.1",
+    "https://github.com/steinbergmedia/bravura",
+  ],
+  ["VCSL · Kawai", "CC0", "https://github.com/sgossner/VCSL"],
+];
 const defaults = {
   danish: false,
   theme: 0,
@@ -529,7 +553,13 @@ export default function App({
         )}
       </main>
       <footer className="wrap row">
-        {brand} v{pkg.version}
+        <div className="byline">
+          <span>
+            {brand} v{pkg.version}
+          </span>
+          <a href={profile}>mcronberg</a>
+          <a href={repository}>GitHub</a>
+        </div>
         <button onClick={() => dialog.current?.showModal()}>{settings}</button>
       </footer>
       <dialog
@@ -626,6 +656,29 @@ export default function App({
               )}
             </p>
           )}
+          <details className="credits">
+            <summary>
+              {L("Open source og licenser", "Open source and licenses")}
+            </summary>
+            <ul>
+              {credits.map(([name, license, url]) => (
+                <li key={name}>
+                  <a href={url}>{name}</a>
+                  <small>{license}</small>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="/keyboardchords/licenses.txt"
+              target="_blank"
+              rel="noopener"
+            >
+              {L(
+                "Læs licenser for filer i appen",
+                "Read licenses for bundled files",
+              )}
+            </a>
+          </details>
           <details>
             <summary>
               {brand} v{pkg.version}
@@ -636,9 +689,7 @@ export default function App({
                 "Progressions and offline piano samples from VCSL (Kawai, CC0).",
               )}
             </p>
-            <a href="https://github.com/mcronberg/keyboardchords">
-              GitHub ({L("privat", "private")})
-            </a>
+            <a href={repository}>GitHub · mcronberg/keyboardchords</a>
           </details>
         </div>
       </dialog>

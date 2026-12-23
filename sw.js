@@ -27,7 +27,10 @@ self.addEventListener("fetch", (e) => {
     e.request.method !== "GET"
   )
     return;
-  if (e.request.mode === "navigate") {
+  if (
+    e.request.mode === "navigate" &&
+    e.request.url !== self.registration.scope + "licenses.txt"
+  ) {
     e.respondWith(
       fetch(e.request).catch(() =>
         caches.open(cacheName).then((c) => c.match("./")),

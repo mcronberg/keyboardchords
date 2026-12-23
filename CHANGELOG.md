@@ -1,5 +1,10 @@
 # Ændringer
 
+## 0.2.1
+
+- Links til mcronberg og GitHub i sidefoden.
+- Oversigt over open source og licenser under Indstillinger med offlineadgang til licenstekster.
+
 ## 0.2.0
 
 - Akkordfølger med lodret øvevisning, gentagelser, bastoner og transponering.

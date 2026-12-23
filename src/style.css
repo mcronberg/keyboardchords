@@ -800,3 +800,55 @@ article {
     font-size: 12px;
   }
 }
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+.byline a {
+  font-weight: 700;
+  color: var(--ink);
+  padding: 6px 0;
+}
+.byline a:hover,
+.panel details a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+.panel details {
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.panel summary {
+  font-weight: 700;
+}
+.credits ul {
+  list-style: none;
+  padding: 0;
+}
+.credits li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+}
+.credits small {
+  white-space: nowrap;
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  .byline span {
+    width: 100%;
+  }
+  footer.wrap {
+    align-items: flex-end;
+  }
+  footer button {
+    padding: 6px 0;
+  }
+  .byline {
+    font-size: 13px;
+  }
+}

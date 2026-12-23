@@ -43,6 +43,16 @@ try {
   await shot("desktop");
   await page.setViewportSize({ width: 375, height: 812 });
   await shot("phone");
+  assert.deepEqual(await page.locator("footer a").allTextContents(), [
+    "mcronberg",
+    "GitHub",
+  ]);
+  await page.locator("footer button").click();
+  await page.getByText("Open source og licenser", { exact: true }).click();
+  assert.equal(await page.locator(".credits li").count(), 12);
+  await page.locator(".credits li").last().scrollIntoViewIfNeeded();
+  await shot("credits");
+  await page.keyboard.press("Escape");
   await page.locator(".card").first().click();
   await page.locator('a[href$="/maj7/"]').first().click();
   await page.waitForSelector(".staff svg");
@@ -97,6 +107,11 @@ try {
   await page.locator(".chosen .listen").click();
   await sample;
   await shot("practice");
+  await page.locator("footer button").click();
+  await page.getByText("Open source and licenses", { exact: true }).click();
+  const license = await page.goto(root + "licenses.txt");
+  assert.ok(license.fromServiceWorker());
+  assert.match(await page.locator("body").innerText(), /Steinberg Media/);
   await page.waitForTimeout(500);
   assert.deepEqual(errors, []);
   console.log("Responsive layout, offline routing and chord controls OK");
