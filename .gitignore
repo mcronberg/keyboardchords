@@ -1,0 +1,7 @@
+.codex-attachments/
+node_modules/
+dist/
+.test/
+*.local
+.env*
+*.log
