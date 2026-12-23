@@ -681,6 +681,31 @@ export default function App({
               )}
             </p>
           )}
+          <div className="appQR">
+            <strong>{L("Del appen", "Share the app")}</strong>
+            <p>
+              {L(
+                "Scan med kameraet på en anden enhed.",
+                "Scan with the camera on another device.",
+              )}
+            </p>
+            <a
+              href="https://mcronberg.github.io/keyboardchords/"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="/keyboardchords/app-qr.svg"
+                width="205"
+                height="205"
+                alt={L(
+                  "QR-kode til Klaverbecifringer",
+                  "QR code for Keyboard Chords",
+                )}
+              />
+              mcronberg.github.io/keyboardchords/
+            </a>
+          </div>
           <details className="credits">
             <summary>
               {L("Open source og licenser", "Open source and licenses")}

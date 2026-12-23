@@ -916,3 +916,56 @@ article {
     gap: 5px;
   }
 }
+.appQR {
+  border-top: 1px solid var(--edge);
+  text-align: center;
+  padding: 18px 0;
+  font-size: 14px;
+}
+.appQR img {
+  display: block;
+  margin: 10px auto;
+  border-radius: 12px;
+}
+.appQR a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.appQR p {
+  margin: 6px auto;
+}
+.guide .noteLists button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.noteLists {
+  margin-bottom: 10px;
+}
+.guide .noteLists select,
+.guide input {
+  background: var(--paper);
+}
+.guide .history button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--spot);
+  color: var(--accent);
+}
+.guide .noteProgress strong {
+  font-size: 17px;
+}
+.guide .noteProgress {
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 10px;
+}
+.guide .treble[role="img"] {
+  cursor: default;
+}
+.guide .editNote {
+  margin-top: 12px;
+  gap: 2px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.guide button:disabled {
+  opacity: 0.4;
+}

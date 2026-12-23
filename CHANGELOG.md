@@ -1,5 +1,11 @@
 # Ændringer
 
+## 0.4.0
+
+- QR-kode til appen under Indstillinger.
+- Navngivne nodelister med redigering, gentagelser og øvning i eget tempo.
+- Valgfri hjælp og feedback på den valgte tangent.
+
 ## 0.3.0
 
 - Kopiér og importér navngivne akkordfølger mellem enheder.

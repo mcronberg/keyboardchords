@@ -6,6 +6,10 @@ Projektets egen kode udgives under [MIT-licensen](LICENSE). Tredjepartsbibliotek
 
 ## Deling og nodehjælp
 
+QR-koden under Indstillinger åbner appens forside uden at dele lokale data.
+
+I Nodehjælp kan du navngive flere lister og tilføje en tone flere gange. Tryk på en gemt tone for at flytte, erstatte eller fjerne den. Vælg **Øv** og brug **Næste** i dit eget tempo. Med **Skjul hjælp** kan du finde den rigtige tangent uden at se tonenavnet.
+
 Vælg **Kopiér akkordfølge**. Send teksten inklusive den første linje, og indsæt den i feltet til becifringer på modtagerens enhed. Vælg **Importér**. Den viste toneart følger med, og den importerede liste starter på nul halvtoners transponering.
 
 I **Nodehjælp** kan du vælge en enkelt tone på G-nøglen eller klaviaturet og gemme tonen på en lokal liste. Fortegn gælder den valgte tone. Hver ny position på nodelinjerne starter uden fortegn.

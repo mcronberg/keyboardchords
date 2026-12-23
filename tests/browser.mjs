@@ -134,9 +134,57 @@ try {
   await page.locator(".history button").click();
   await page.evaluate(() => document.fonts.ready);
   await shot("guide");
+  await page.getByLabel("Navn på nodeliste").fill("Test");
+  await page.locator(".treble").focus();
+  await page.keyboard.press("ArrowUp");
+  await page.getByText("Tilføj E4", { exact: true }).click();
+  await page.getByText("Tilføj E4", { exact: true }).click();
+  await page.getByLabel("Flyt til venstre").click();
+  await page.getByLabel("Flyt til venstre").click();
+  assert.deepEqual(await page.locator(".history button").allTextContents(), [
+    "E4",
+    "D♯4",
+    "E4",
+  ]);
+  await page.getByText("Ny", { exact: true }).click();
+  assert.equal(await page.locator(".history button").count(), 0);
+  await page.locator(".noteLists select").selectOption("0");
+  await page.reload();
+  await page.getByText("Øv (3)", { exact: true }).click();
+  await page.getByText("Skjul hjælp", { exact: true }).click();
+  await page
+    .locator(".guide .piano g")
+    .first()
+    .click({ position: { x: 4, y: 50 } });
+  await page.getByText("Prøv igen", { exact: true }).waitFor();
+  await page
+    .locator(".guide .piano g")
+    .nth(2)
+    .click({ position: { x: 7, y: 50 } });
+  await page.getByText("Rigtigt!", { exact: true }).waitFor();
+  await page.getByText("Næste", { exact: true }).click();
+  await page.getByText("Vis hjælp", { exact: true }).click();
+  assert.equal(await page.locator(".guide .listen strong").innerText(), "D♯4");
+  await shot("notePractice");
+  await page.evaluate(() => {
+    localStorage.removeItem("kc-note-lists");
+    localStorage.setItem(
+      "kc-noteguide",
+      JSON.stringify([{ step: 0, sign: 0 }]),
+    );
+  });
+  await page.reload();
+  await page.locator(".history button").waitFor();
+  assert.equal(await page.locator(".history button").innerText(), "C4");
   await page.goto(root + "en/#notes");
   await page.waitForSelector(".treble");
   await page.locator("footer button").click();
+  await page.locator(".appQR img").scrollIntoViewIfNeeded();
+  assert.equal(
+    await page.locator(".appQR img").evaluate((img) => img.naturalWidth > 0),
+    true,
+  );
+  await shot("shareQR");
   await page.getByText("Open source and licenses", { exact: true }).click();
   const license = await page.goto(root + "licenses.txt");
   assert.ok(license.fromServiceWorker());
