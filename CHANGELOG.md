@@ -1,5 +1,9 @@
 # Ændringer
 
+## 0.4.1
+
+- Appen hedder nu Alvin's App på begge sprog. Tidligere delte akkordfølger kan stadig importeres.
+
 ## 0.4.0
 
 - QR-kode til appen under Indstillinger.

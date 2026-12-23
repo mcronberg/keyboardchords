@@ -1,7 +1,8 @@
 import { notes, chords, display, invert, pitch, rootName } from "./music.ts";
 export type Entry = { root: number; flat: boolean; id: string; bass?: number };
 // The header distinguishes international B from Danish B across devices.
-const marker = "Keyboard Chords | ";
+import { brand } from "./brand.ts";
+const marker = brand + " | ";
 export function exportSheet(sheet: {
   entries: Entry[];
   shift: number;
@@ -16,8 +17,9 @@ export function exportSheet(sheet: {
 }
 export function parseInput(text: string, danish: boolean) {
   const lines = text.trim().split(/\r?\n/);
-  const shared = lines[0].startsWith(marker);
-  const title = shared ? lines.shift()!.slice(marker.length).trim() : "";
+  const prefix = [marker, "Keyboard Chords | "].find((s) => lines[0].startsWith(s));
+  const shared = !!prefix;
+  const title = prefix ? lines.shift()!.slice(prefix.length).trim() : "";
   const tokens = lines
     .join(" ")
     .split(/[\s,;|]+/)

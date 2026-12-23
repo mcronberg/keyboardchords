@@ -67,6 +67,11 @@ test("Slash bass notes, inversions, symbols and transposition", () => {
   }
 });
 import { exportSheet, parseInput } from "../src/sequence.ts";
+test("Legacy clipboard headers preserve title and international B", () => {
+  const input = parseInput("Keyboard Chords | Test\nB", true);
+  assert.equal(input.title, "Test");
+  assert.equal(input.parsed[0]?.root, 11);
+});
 test("Clipboard import preserves displayed notes regardless of B/H settings", () => {
   for (const shift of [0, 2, -3]) {
     const entries = ["B", "Bb", "B", "C/E", "F/Eb", "C6/9", "Cdim7/Bbb"].map(

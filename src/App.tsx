@@ -27,6 +27,7 @@ import {
 } from "./music";
 import { Piano, Staff, play } from "./Piano";
 import pkg from "../package.json";
+import { brand } from "./brand";
 import { NoteGuide } from "./NoteGuide";
 const profile = "https://github.com/mcronberg";
 const repository = profile + "/keyboardchords";
@@ -172,7 +173,6 @@ export default function App({
   >(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState(0);
-  const brand = L("Klaverbecifringer", "Keyboard Chords");
   const lists = L("Akkordfølger", "Progressions");
   const guide = L("Nodehjælp", "Note finder");
   function navigate(n: number) {
@@ -698,10 +698,7 @@ export default function App({
                 src="/keyboardchords/app-qr.svg"
                 width="205"
                 height="205"
-                alt={L(
-                  "QR-kode til Klaverbecifringer",
-                  "QR code for Keyboard Chords",
-                )}
+                alt={L("QR-kode til ", "QR code for ") + brand}
               />
               mcronberg.github.io/keyboardchords/
             </a>

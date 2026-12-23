@@ -21,6 +21,8 @@ try {
   await page.goto(root);
   await page.waitForURL("**/da/");
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  assert.equal(await page.locator(".logo").innerText(), "Alvin's App");
+  assert.equal(await page.title(), "Akkorder på klaver | Alvin's App");
   async function shot(name) {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: ".test/" + name + ".png" });
@@ -111,7 +113,7 @@ try {
   );
   await page.locator(".share button").click();
   const copied = await page.evaluate(() => window.copied);
-  assert.equal(copied, "Keyboard Chords | Test\nD♭13/E♭ C/E F F F/E♭");
+  assert.equal(copied, "Alvin's App | Test\nD♭13/E♭ C/E F F F/E♭");
   await page.locator("textarea").fill(copied);
   await page.getByText("Import", { exact: true }).click();
   assert.equal(await page.locator(".editor select option").count(), 2);

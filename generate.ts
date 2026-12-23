@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
+import { brand } from "./src/brand.ts";
 import { route, roots, rootName, chords, notes } from "./src/music.ts";
 const base = "/keyboardchords/";
 const origin = "https://mcronberg.github.io";
@@ -52,7 +53,7 @@ function page(da: boolean, r = -1, id = "", path = route(da, r, id)) {
           ? "Akkorder på klaver"
           : "Piano chord finder"
         : name + (da ? " på klaver" : " piano chords")) +
-    (da ? " | Klaverbecifringer" : " | Keyboard Chords");
+    " | " + brand;
   const desc =
     (t
       ? name +
@@ -97,7 +98,7 @@ function page(da: boolean, r = -1, id = "", path = route(da, r, id)) {
       .join("");
   const html = template
     .replace('lang="en"', 'lang="' + (da ? "da" : "en") + '"')
-    .replace("<title>Keyboard Chords</title>", meta)
+    .replace(/<title>[^<]*<\/title>/, meta)
     .replace(
       '<div id="root"></div>',
       () =>

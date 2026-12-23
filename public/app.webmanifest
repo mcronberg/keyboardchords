@@ -1,6 +1,6 @@
 {
-  "name": "Keyboard Chords",
-  "short_name": "Chords",
+  "name": "Alvin's App",
+  "short_name": "Alvin's App",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
