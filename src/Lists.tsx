@@ -9,8 +9,9 @@ import {
   ChevronDown,
   ChevronUp,
   Music2,
+  Copy,
 } from "lucide-react";
-import { parseChord, voice, type Entry } from "./sequence";
+import { parseInput, exportSheet, voice, type Entry } from "./sequence";
 import { display, pitch } from "./music";
 import { Piano, play } from "./Piano";
 type Sheet = { title: string; entries: Entry[]; shift: number };
@@ -81,12 +82,19 @@ export function Lists({
   const rows = useRef<(HTMLElement | null)[]>([]);
   const sheet = b.sheets[b.index],
     items = sheet.entries;
-  const tokens = input
-    .trim()
-    .split(/[\s,;|]+/)
-    .filter(Boolean);
-  const parsed = tokens.map((t) => parseChord(t, s.danish));
-  const bad = parsed.findIndex((t) => !t);
+  const { tokens, parsed, bad, shared, title } = parseInput(input, s.danish);
+  const [copied, mark] = useState("");
+  const [manual, showManual] = useState("");
+  async function copy() {
+    const text = exportSheet(sheet);
+    try {
+      await navigator.clipboard.writeText(text);
+      mark(text);
+      showManual("");
+    } catch {
+      showManual(text);
+    }
+  }
   function save(next: Book) {
     set(next);
     try {
@@ -103,6 +111,8 @@ export function Lists({
     });
   }
   function choose(next: Book) {
+    mark("");
+    showManual("");
     save(next);
     type("");
     focus(0);
@@ -213,6 +223,17 @@ export function Lists({
               e.preventDefault();
               if (bad >= 0 || !tokens.length) return;
               const entries = parsed.map((x) => x!);
+              if (shared) {
+                const next = { entries, title, shift: 0 };
+                if (!items.length && !sheet.title) edit(next);
+                else
+                  choose({
+                    index: b.sheets.length,
+                    sheets: [...b.sheets, next],
+                  });
+                type("");
+                return;
+              }
               edit({ entries: [...items, ...entries] });
               type("");
             }}
@@ -237,17 +258,54 @@ export function Lists({
                     " “" +
                     tokens[bad] +
                     "”"
-                  : L(
-                      "Også med bastone, fx C/E. Gemmes på denne enhed.",
-                      "Slash chords like C/E work too. Saved on this device.",
-                    )}
+                  : shared
+                    ? L(
+                        "Importér som en separat akkordfølge.",
+                        "Import as a separate progression.",
+                      )
+                    : L(
+                        "Også med bastone, fx C/E. Gemmes på denne enhed.",
+                        "Slash chords like C/E work too. Saved on this device.",
+                      )}
               </small>
               <button className="listen" disabled={!tokens.length || bad >= 0}>
                 <Plus size={18} />
-                {L("Tilføj", "Add")}
+                {shared ? L("Importér", "Import") : L("Tilføj", "Add")}
               </button>
             </div>
           </form>
+          {!!items.length && (
+            <div className="share">
+              <button type="button" className="listen" onClick={copy}>
+                <Copy size={17} />
+                {L("Kopiér akkordfølge", "Copy progression")}
+              </button>
+              <small role="status">
+                {copied === exportSheet(sheet)
+                  ? L(
+                      "Kopieret. Send teksten, og indsæt den i feltet til becifringer på den anden enhed.",
+                      "Copied. Send the text and paste it into the chord field on the other device.",
+                    )
+                  : L(
+                      "Kopierer titel og viste akkorder med internationale tonenavne.",
+                      "Copies the title and displayed chords using international note names.",
+                    )}
+              </small>
+              {manual === exportSheet(sheet) && (
+                <label>
+                  {L(
+                    "Markér og kopiér teksten manuelt",
+                    "Select and copy the text manually",
+                  )}
+                  <textarea
+                    readOnly
+                    value={manual}
+                    onFocus={(e) => e.target.select()}
+                  />
+                </label>
+              )}
+            </div>
+          )}
         </div>
       )}
       {error && (

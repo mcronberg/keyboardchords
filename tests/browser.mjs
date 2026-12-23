@@ -49,7 +49,7 @@ try {
   ]);
   await page.locator("footer button").click();
   await page.getByText("Open source og licenser", { exact: true }).click();
-  assert.equal(await page.locator(".credits li").count(), 12);
+  assert.equal(await page.locator(".credits li").count(), 13);
   await page.locator(".credits li").last().scrollIntoViewIfNeeded();
   await shot("credits");
   await page.keyboard.press("Escape");
@@ -99,6 +99,23 @@ try {
     "F/E♭",
   ]);
   await shot("lists");
+  // Keep the system clipboard untouched during the browser test.
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          window.copied = text;
+        },
+      },
+    }),
+  );
+  await page.locator(".share button").click();
+  const copied = await page.evaluate(() => window.copied);
+  assert.equal(copied, "Keyboard Chords | Test\nD♭13/E♭ C/E F F F/E♭");
+  await page.locator("textarea").fill(copied);
+  await page.getByText("Import", { exact: true }).click();
+  assert.equal(await page.locator(".editor select option").count(), 2);
+  assert.equal(await titles.count(), 5);
   await page.getByText("Practice", { exact: true }).click();
   await page.getByText("Next", { exact: true }).click();
   const sample = page.waitForResponse(
@@ -107,6 +124,18 @@ try {
   await page.locator(".chosen .listen").click();
   await sample;
   await shot("practice");
+  await page.goto(root + "da/#notes");
+  await page.waitForSelector(".treble");
+  await page.locator(".treble").focus();
+  await page.keyboard.press("ArrowUp");
+  await page.getByRole("button", { name: "Kryds" }).click();
+  await page.getByText("Tilføj D♯4", { exact: true }).click();
+  await page.reload();
+  await page.locator(".history button").click();
+  await page.evaluate(() => document.fonts.ready);
+  await shot("guide");
+  await page.goto(root + "en/#notes");
+  await page.waitForSelector(".treble");
   await page.locator("footer button").click();
   await page.getByText("Open source and licenses", { exact: true }).click();
   const license = await page.goto(root + "licenses.txt");

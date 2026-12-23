@@ -852,3 +852,67 @@ article {
     font-size: 13px;
   }
 }
+.share {
+  border-top: 1px solid var(--edge);
+  margin-top: 14px;
+  padding-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.share label {
+  display: block;
+}
+.share button {
+  justify-self: start;
+}
+.shortcuts {
+  display: flex;
+  gap: 8px;
+}
+.guide .treble {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.guide .tools button {
+  font-size: 24px;
+  padding: 4px 12px;
+  border: 1px solid var(--edge);
+}
+.guide strong {
+  font-size: 24px;
+}
+.guide .tools [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--spot);
+}
+.guideActions {
+  margin-top: 18px;
+}
+.history {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.guide .history button {
+  font-size: 17px;
+  background: var(--paper);
+  min-height: 44px;
+}
+@media (max-width: 850px) {
+  .guideNav {
+    display: none;
+  }
+  .shortcuts .mobilelist {
+    display: flex;
+    flex: 1;
+    margin-top: 12px;
+    background: var(--paper);
+    padding: 12px 6px;
+    border: 1px solid var(--edge);
+    font-size: 14px;
+    gap: 5px;
+  }
+}

@@ -17,6 +17,7 @@ export function Piano({
   multi = false,
   hit,
   active = [],
+  fixedStart,
 }: {
   ns: Note[];
   labels?: boolean;
@@ -24,8 +25,9 @@ export function Piano({
   multi?: boolean;
   hit?: (n: number) => void;
   active?: number[];
+  fixedStart?: number;
 }) {
-  const start = hit ? Math.floor(ns[0].n / 12) * 12 : 0;
+  const start = fixedStart ?? (hit ? Math.floor(ns[0].n / 12) * 12 : 0);
   const count = hit ? 15 : ns.at(-1)!.n >= 13 ? 15 : 8;
   let x = 0;
   const keys = Array.from({ length: count === 8 ? 13 : 25 }, (_, i) => {

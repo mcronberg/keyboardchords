@@ -1,5 +1,15 @@
 # Keyboard Chords
 
+## Licens
+
+Projektets egen kode udgives under [MIT-licensen](LICENSE). Tredjepartsbiblioteker, skrifttyper og lydoptagelser beholder deres respektive licenser. De medfølgende licenstekster findes under Indstillinger i appen.
+
+## Deling og nodehjælp
+
+Vælg **Kopiér akkordfølge**. Send teksten inklusive den første linje, og indsæt den i feltet til becifringer på modtagerens enhed. Vælg **Importér**. Den viste toneart følger med, og den importerede liste starter på nul halvtoners transponering.
+
+I **Nodehjælp** kan du vælge en enkelt tone på G-nøglen eller klaviaturet og gemme tonen på en lokal liste. Fortegn gælder den valgte tone. Hver ny position på nodelinjerne starter uden fortegn.
+
 Den danske udgave hedder Klaverbecifringer. Brug listeikonet til at oprette en navngivet akkordfølge. Indsæt becifringer adskilt af mellemrum eller linjeskift, eller vælg en omvending i akkordbogen. Hver akkord vises i sin egen række. Øvevisningen følger dit eget tempo. Lister gemmes kun i den aktuelle browser.
 
 ## Lyd

@@ -27,6 +27,7 @@ const notices = [
   "@fontsource-variable/dm-sans/LICENSE",
   "@fontsource-variable/manrope/LICENSE",
 ].map((file) => file + "\n\n" + readFileSync("node_modules/" + file, "utf8"));
+notices.unshift(readFileSync("LICENSE", "utf8"));
 notices.push(
   "Kawai grand piano samples · Versilian Community Sample Library\nhttps://github.com/sgossner/VCSL\nCC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
 );

@@ -1,5 +1,11 @@
 # Ændringer
 
+## 0.3.0
+
+- Kopiér og importér navngivne akkordfølger mellem enheder.
+- Nodehjælp med G-nøgle, tonenavne og interaktivt klaviatur.
+- Offentligt GitHub-projekt med MIT-licens.
+
 ## 0.2.1
 
 - Links til mcronberg og GitHub i sidefoden.

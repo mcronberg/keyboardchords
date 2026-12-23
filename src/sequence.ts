@@ -1,5 +1,36 @@
 import { notes, chords, display, invert, pitch, rootName } from "./music.ts";
 export type Entry = { root: number; flat: boolean; id: string; bass?: number };
+// The header distinguishes international B from Danish B across devices.
+const marker = "Keyboard Chords | ";
+export function exportSheet(sheet: {
+  entries: Entry[];
+  shift: number;
+  title: string;
+}) {
+  return (
+    marker +
+    (sheet.title.trim() || "—") +
+    "\n" +
+    sheet.entries.map((item) => voice(item, false, sheet.shift).title).join(" ")
+  );
+}
+export function parseInput(text: string, danish: boolean) {
+  const lines = text.trim().split(/\r?\n/);
+  const shared = lines[0].startsWith(marker);
+  const title = shared ? lines.shift()!.slice(marker.length).trim() : "";
+  const tokens = lines
+    .join(" ")
+    .split(/[\s,;|]+/)
+    .filter(Boolean);
+  const parsed = tokens.map((t) => parseChord(t, !shared && danish));
+  return {
+    tokens,
+    parsed,
+    shared,
+    title: title === "—" ? "" : title,
+    bad: parsed.findIndex((t) => !t),
+  };
+}
 function readPitch(s: string, danish: boolean) {
   const letter = s[0].toUpperCase();
   const value = "C D EF G A B".indexOf(letter === "H" ? "B" : letter);

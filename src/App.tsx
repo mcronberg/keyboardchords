@@ -27,6 +27,7 @@ import {
 } from "./music";
 import { Piano, Staff, play } from "./Piano";
 import pkg from "../package.json";
+import { NoteGuide } from "./NoteGuide";
 const profile = "https://github.com/mcronberg";
 const repository = profile + "/keyboardchords";
 const credits = [
@@ -173,14 +174,22 @@ export default function App({
   const [tab, setTab] = useState(0);
   const brand = L("Klaverbecifringer", "Keyboard Chords");
   const lists = L("Akkordfølger", "Progressions");
+  const guide = L("Nodehjælp", "Note finder");
   function navigate(n: number) {
     if (n === tab) n = 0;
-    location.hash = n === 2 ? "list" : n === 1 ? "favorites" : "";
+    location.hash =
+      n === 3 ? "notes" : n === 2 ? "list" : n === 1 ? "favorites" : "";
   }
   useEffect(() => {
     function sync() {
       setTab(
-        location.hash === "#list" ? 2 : location.hash === "#favorites" ? 1 : 0,
+        location.hash === "#notes"
+          ? 3
+          : location.hash === "#list"
+            ? 2
+            : location.hash === "#favorites"
+              ? 1
+              : 0,
       );
       window.scrollTo(0, 0);
     }
@@ -202,15 +211,17 @@ export default function App({
   }, []);
   useEffect(() => {
     const heading =
-      tab === 2
-        ? lists
-        : tab === 1
-          ? L("Favoritter", "Favorites")
-          : c
-            ? name(r) + c.symbol + " · " + c.names[+!da]
-            : r >= 0
-              ? name(r) + L(" på klaver", " piano chords")
-              : L("Akkorder på klaver", "Piano chord finder");
+      tab === 3
+        ? guide
+        : tab === 2
+          ? lists
+          : tab === 1
+            ? L("Favoritter", "Favorites")
+            : c
+              ? name(r) + c.symbol + " · " + c.names[+!da]
+              : r >= 0
+                ? name(r) + L(" på klaver", " piano chords")
+                : L("Akkorder på klaver", "Piano chord finder");
     document.title = heading + " | " + brand;
   }, [tab, s.danish, s.prefer]);
   function change(p: Partial<typeof defaults>) {
@@ -372,6 +383,13 @@ export default function App({
           </a>
           <nav>
             <button
+              className={"guideNav " + (tab === 3 ? "selected" : "")}
+              onClick={() => navigate(3)}
+            >
+              <Music2 size={20} />
+              {guide}
+            </button>
+            <button
               aria-label={lists}
               className={tab === 2 ? "selected" : ""}
               onClick={() => navigate(2)}
@@ -397,7 +415,9 @@ export default function App({
         </div>
       </header>
       <main className="wrap">
-        {tab === 2 ? (
+        {tab === 3 ? (
+          <NoteGuide da={da} s={s} back={() => navigate(0)} />
+        ) : tab === 2 ? (
           <Lists s={s} da={da} back={() => navigate(0)} />
         ) : tab ? (
           <>
@@ -433,11 +453,16 @@ export default function App({
                 {search()}
               </div>
             </div>
-            <button className="mobilelist" onClick={() => navigate(2)}>
-              <ListMusic size={20} />
-              {lists}
-              <ChevronRight size={17} />
-            </button>
+            <div className="shortcuts">
+              <button className="mobilelist" onClick={() => navigate(2)}>
+                <ListMusic size={20} />
+                {lists}
+              </button>
+              <button className="mobilelist" onClick={() => navigate(3)}>
+                <Music2 size={20} />
+                {guide}
+              </button>
+            </div>
             <section>
               <div className="row heading">
                 <h2>{L("Vælg grundtone", "Choose a root note")}</h2>
@@ -661,6 +686,10 @@ export default function App({
               {L("Open source og licenser", "Open source and licenses")}
             </summary>
             <ul>
+              <li>
+                <a href={repository + "/blob/main/LICENSE"}>{brand}</a>
+                <small>MIT</small>
+              </li>
               {credits.map(([name, license, url]) => (
                 <li key={name}>
                   <a href={url}>{name}</a>

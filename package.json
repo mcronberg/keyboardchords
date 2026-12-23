@@ -1,6 +1,6 @@
 {
   "name": "keyboard-chords",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -27,5 +27,6 @@
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
-  }
+  },
+  "license": "MIT"
 }

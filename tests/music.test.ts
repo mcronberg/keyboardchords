@@ -66,3 +66,21 @@ test("Slash bass notes, inversions, symbols and transposition", () => {
     assert.equal(item?.id, chord.id);
   }
 });
+import { exportSheet, parseInput } from "../src/sequence.ts";
+test("Clipboard import preserves displayed notes regardless of B/H settings", () => {
+  for (const shift of [0, 2, -3]) {
+    const entries = ["B", "Bb", "B", "C/E", "F/Eb", "C6/9", "Cdim7/Bbb"].map(
+      (t) => parseChord(t)!,
+    );
+    const input = parseInput(
+      exportSheet({ entries, shift, title: "Test" }),
+      true,
+    );
+    assert.equal(input.title, "Test");
+    assert.equal(input.bad, -1);
+    assert.deepEqual(
+      input.parsed.map((e) => voice(e!).title),
+      entries.map((e) => voice(e, false, shift).title),
+    );
+  }
+});
