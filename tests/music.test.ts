@@ -38,3 +38,31 @@ test("Every inversion preserves distinct pitches in ascending order", () => {
         }
       }
 });
+import { parseChord, voice } from "../src/sequence.ts";
+test("Slash bass notes, inversions, symbols and transposition", () => {
+  for (const [token, expected] of Object.entries({
+    "C/e": "E G C",
+    "F/eb": "E♭ F A C",
+    "B♭/d": "D F B♭",
+    "C7/e": "E G B♭ C",
+    "F/c": "C F A",
+    "F/a": "A C F",
+    "F♯m": "F♯ A C♯",
+    "C6/9": "C D E G A",
+  })) {
+    assert.equal(
+      voice(parseChord(token)!)
+        .ns.map((n) => n.name)
+        .join(" "),
+      expected,
+    );
+  }
+  assert.equal(voice(parseChord("B", true)!).title, "B♭");
+  assert.equal(voice(parseChord("H", true)!).title, "B");
+  assert.equal(voice(parseChord("F/A")!, false, 2).title, "G/B");
+  assert.equal(parseChord("x"), undefined);
+  for (const chord of chords) {
+    const item = parseChord("C" + chord.symbol);
+    assert.equal(item?.id, chord.id);
+  }
+});

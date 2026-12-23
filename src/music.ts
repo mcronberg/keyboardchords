@@ -196,7 +196,7 @@ export function invert(ns: Note[], i: number) {
 }
 export function route(da: boolean, r = -1, id = "") {
   return (
-    "/KeyboardChords/" +
+    "/keyboardchords/" +
     (da ? "da/" : "en/") +
     (r < 0
       ? ""

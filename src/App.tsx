@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Add, Lists } from "./Lists";
+import { ListMusic } from "lucide-react";
 import {
   ChevronRight,
   Settings,
@@ -57,6 +59,7 @@ function norm(s: string) {
     .toLowerCase();
 }
 function Inversion({
+  entry,
   ns,
   index,
   settings: s,
@@ -68,6 +71,7 @@ function Inversion({
   settings: typeof defaults;
   da: boolean;
   symbol: string;
+  entry: import("./sequence").Entry;
 }) {
   const [active, set] = useState<number[]>([]);
   const timeout = useRef<number>(0);
@@ -116,6 +120,7 @@ function Inversion({
           </span>
         ))}
       </div>
+      <Add entry={entry} da={da} />
     </article>
   );
 }
@@ -142,12 +147,26 @@ export default function App({
   >(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState(0);
+  const brand = L("Klaverbecifringer", "Keyboard Chords");
+  const lists = L("Akkordfølger", "Progressions");
+  function navigate(n: number) {
+    if (n === tab) n = 0;
+    location.hash = n === 2 ? "list" : n === 1 ? "favorites" : "";
+  }
+  useEffect(() => {
+    function sync() {
+      setTab(
+        location.hash === "#list" ? 2 : location.hash === "#favorites" ? 1 : 0,
+      );
+      window.scrollTo(0, 0);
+    }
+    if (location.hash) sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const key = r + "/" + id;
   useEffect(() => {
     document.documentElement.lang = lang;
-    if (c)
-      document.title =
-        name(r) + c.symbol + " · " + c.names[+!da] + " | Keyboard Chords";
     if (c)
       save("recent", [key, ...recent.filter((k) => k !== key)].slice(0, 8));
     function offer(e: Event) {
@@ -157,6 +176,19 @@ export default function App({
     window.addEventListener("beforeinstallprompt", offer);
     return () => window.removeEventListener("beforeinstallprompt", offer);
   }, []);
+  useEffect(() => {
+    const heading =
+      tab === 2
+        ? lists
+        : tab === 1
+          ? L("Favoritter", "Favorites")
+          : c
+            ? name(r) + c.symbol + " · " + c.names[+!da]
+            : r >= 0
+              ? name(r) + L(" på klaver", " piano chords")
+              : L("Akkorder på klaver", "Piano chord finder");
+    document.title = heading + " | " + brand;
+  }, [tab, s.danish, s.prefer]);
   function change(p: Partial<typeof defaults>) {
     const value = { ...s, ...p };
     save("preferences", value);
@@ -311,14 +343,22 @@ export default function App({
       <header>
         <div className="wrap row">
           <a className="logo" href={home}>
-            <img src="/KeyboardChords/icon.svg" width="38" alt="" />
-            Keyboard Chords
+            <img src="/keyboardchords/icon.svg" width="38" alt="" />
+            {brand}
           </a>
           <nav>
             <button
-              className={tab ? "selected" : ""}
+              aria-label={lists}
+              className={tab === 2 ? "selected" : ""}
+              onClick={() => navigate(2)}
+            >
+              <ListMusic size={21} />
+              <span>{lists}</span>
+            </button>
+            <button
+              className={tab === 1 ? "selected" : ""}
               aria-label={L("Favoritter", "Favorites")}
-              onClick={() => setTab(1 - tab)}
+              onClick={() => navigate(1)}
             >
               <Heart size={20} />
               <span>{L("Favoritter", "Favorites")}</span>
@@ -333,9 +373,11 @@ export default function App({
         </div>
       </header>
       <main className="wrap">
-        {tab ? (
+        {tab === 2 ? (
+          <Lists s={s} da={da} back={() => navigate(0)} />
+        ) : tab ? (
           <>
-            <button onClick={() => setTab(0)}>
+            <button onClick={() => navigate(0)}>
               <ArrowLeft />
               {L("Tilbage", "Back")}
             </button>
@@ -367,6 +409,11 @@ export default function App({
                 {search()}
               </div>
             </div>
+            <button className="mobilelist" onClick={() => navigate(2)}>
+              <ListMusic size={20} />
+              {lists}
+              <ChevronRight size={17} />
+            </button>
             <section>
               <div className="row heading">
                 <h2>{L("Vælg grundtone", "Choose a root note")}</h2>
@@ -461,6 +508,12 @@ export default function App({
                 <div className="inversions">
                   {c.formula.map((_, i) => (
                     <Inversion
+                      entry={{
+                        root: r,
+                        flat: flat(r),
+                        id: c.id,
+                        bass: invert(notes(r, flat(r), c.formula), i)[0].n % 12,
+                      }}
                       key={i}
                       index={i}
                       ns={invert(notes(r, flat(r), c.formula), i)}
@@ -476,7 +529,7 @@ export default function App({
         )}
       </main>
       <footer className="wrap row">
-        Keyboard Chords v{pkg.version}
+        {brand} v{pkg.version}
         <button onClick={() => dialog.current?.showModal()}>{settings}</button>
       </footer>
       <dialog
@@ -501,7 +554,7 @@ export default function App({
               value={lang}
               onChange={(e) => {
                 localStorage.setItem("language", e.target.value);
-                location.href = route(!da, r, id) + url.search;
+                location.href = route(!da, r, id) + url.search + location.hash;
               }}
             >
               <option value="da">Dansk</option>
@@ -574,14 +627,16 @@ export default function App({
             </p>
           )}
           <details>
-            <summary>Keyboard Chords v{pkg.version}</summary>
+            <summary>
+              {brand} v{pkg.version}
+            </summary>
             <p>
               {L(
-                "Første udgave med 360 akkorder, omvendinger og offlineadgang.",
-                "First release with 360 chords, inversions and offline access.",
+                "Akkordfølger og offline klaverlyd fra VCSL (Kawai, CC0).",
+                "Progressions and offline piano samples from VCSL (Kawai, CC0).",
               )}
             </p>
-            <a href="https://github.com/mcronberg/KeyboardChords">
+            <a href="https://github.com/mcronberg/keyboardchords">
               GitHub ({L("privat", "private")})
             </a>
           </details>

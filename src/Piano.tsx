@@ -1,36 +1,6 @@
 import { useEffect, useRef } from "react";
 import { white, display, type Note } from "./music";
-let ctx: AudioContext | undefined;
-export function play(ns: number[], volume: number) {
-  if (!volume) return;
-  const ac = (ctx ??= new AudioContext());
-  void ac.resume();
-  const t = ac.currentTime;
-  for (const n of ns) {
-    const hz = 440 * 2 ** ((n - 9) / 12);
-    for (const [factor, level] of [
-      [1, 1],
-      [2, 0.45],
-      [3, 0.19],
-      [4, 0.09],
-      [5, 0.06],
-      [6, 0.02],
-    ]) {
-      const o = ac.createOscillator(),
-        g = ac.createGain();
-      o.frequency.value = hz * factor;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(
-        (0.0017 * volume * level) / Math.sqrt(ns.length),
-        t + 0.009,
-      );
-      g.gain.exponentialRampToValueAtTime(0.00001, t + 2.6 / Math.sqrt(factor));
-      o.connect(g).connect(ac.destination);
-      o.start(t);
-      o.stop(t + 2.65);
-    }
-  }
-}
+export { play } from "./audio";
 const colors = [
   "#27c3a2",
   "#8892ef",
@@ -69,13 +39,16 @@ export function Piano({
     <svg className="piano" viewBox={"0 0 " + x + " 78"}>
       {keys.map(({ n, w, left }) => {
         const note = ns.find((a) => a.n === n);
-        const fill = note
-          ? colors[
-              multi ? (parseInt(note.degree.replace(/\D/g, "")) - 1) % 7 : 0
-            ]
-          : w
-            ? "var(--ivory)"
-            : "#192944";
+        const fill =
+          note?.degree === "bass"
+            ? "#f58e91"
+            : note
+              ? colors[
+                  multi ? (parseInt(note.degree.replace(/\D/g, "")) - 1) % 7 : 0
+                ]
+              : w
+                ? "var(--ivory)"
+                : "#192944";
         const name = note ? display(note.name, danish) : "";
         return (
           <g

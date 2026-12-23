@@ -1,12 +1,18 @@
 # Keyboard Chords
 
-[Åbn akkordbogen](https://mcronberg.github.io/KeyboardChords/)
+Den danske udgave hedder Klaverbecifringer. Brug listeikonet til at oprette en navngivet akkordfølge. Indsæt becifringer adskilt af mellemrum eller linjeskift, eller vælg en omvending i akkordbogen. Hver akkord vises i sin egen række. Øvevisningen følger dit eget tempo. Lister gemmes kun i den aktuelle browser.
+
+## Lyd
+
+De 14 enkelttoner i public/piano er fra [Versilian Community Sample Library](https://github.com/sgossner/VCSL) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Kilden er Grand Piano, Kawai, Sustains, v3_rr1_Player. Tonerne er afkortet til 5 sekunder med udtoning og gemt som MP3 i stereo med 128 kbit/s. Filnavnet angiver MIDI-tonen. De mellemliggende toner dannes ved at justere afspilningshastigheden.
+
+[Åbn akkordbogen](https://mcronberg.github.io/keyboardchords/)
 
 En dansk og engelsk PWA til klaver bygget med React, TypeScript, Vite og VexFlow. Browseren beregner alle omvendinger i tæt beliggenhed. For udvidede akkorder vises hele tonesættet, også når en pianist normalt ville udelade toner eller fordele dem mellem hænderne.
 
 ## Lokal udvikling
 
-Brug Node 24 og npm. Kør `npm ci` og derefter `npm run dev`. Projektets basissti er `/KeyboardChords/`.
+Brug Node 24 og npm. Kør `npm ci` og derefter `npm run dev`. Projektets basissti er `/keyboardchords/`.
 
 - `npm test` tester akkordmotoren.
 - `npm run build` typekontrollerer og genererer HTML, sitemap, PWA-ikoner og service worker i dist.

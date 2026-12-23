@@ -17,7 +17,7 @@ try {
     errors.push(e.message);
     console.error(e.message);
   });
-  const root = "http://localhost:4173/KeyboardChords/";
+  const root = "http://localhost:4173/keyboardchords/";
   await page.goto(root);
   await page.waitForURL("**/da/");
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -64,6 +64,40 @@ try {
   await page.waitForSelector(".staff svg");
   assert.equal(await page.locator("article").count(), 7);
   await shot("extended");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator(".addline button").nth(1).click();
+  await page.locator(".addline a").click();
+  await page.locator(".editor input").fill("Test");
+  await page.locator("textarea").fill("F C/e\nF F/eb");
+  await page.locator("form button").click();
+  const titles = page.locator(".lists article h2");
+  assert.deepEqual(await titles.allTextContents(), [
+    "D♭13/E♭",
+    "F",
+    "C/E",
+    "F",
+    "F/E♭",
+  ]);
+  await page.locator('button[aria-label="Move up"]').nth(2).click();
+  await page.reload();
+  await page.waitForSelector(".lists article");
+  assert.deepEqual(await titles.allTextContents(), [
+    "D♭13/E♭",
+    "C/E",
+    "F",
+    "F",
+    "F/E♭",
+  ]);
+  await shot("lists");
+  await page.getByText("Practice", { exact: true }).click();
+  await page.getByText("Next", { exact: true }).click();
+  const sample = page.waitForResponse(
+    (r) => r.url().endsWith(".mp3") && r.fromServiceWorker() && r.ok(),
+  );
+  await page.locator(".chosen .listen").click();
+  await sample;
+  await shot("practice");
+  await page.waitForTimeout(500);
   assert.deepEqual(errors, []);
   console.log("Responsive layout, offline routing and chord controls OK");
 } finally {

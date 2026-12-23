@@ -663,3 +663,140 @@ article {
 .tones:has(span:nth-child(6)) span {
   padding: 6px 6px;
 }
+.mobilelist {
+  display: none;
+}
+.lists {
+  max-width: 680px;
+  margin: auto;
+}
+.lists h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.editor,
+.lists article {
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+}
+.lists textarea,
+.lists input,
+.lists select {
+  font: inherit;
+  color: inherit;
+  background: var(--page);
+  border: 1px solid var(--edge);
+  padding: 11px;
+  width: 100%;
+  border-radius: 10px;
+}
+.lists textarea {
+  resize: vertical;
+  margin: 10px 0;
+  min-height: 75px;
+}
+.tools,
+.chordname,
+.addline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tools select {
+  flex: 1;
+  min-width: 0;
+}
+.editor .tools {
+  margin-bottom: 10px;
+}
+.lists button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.lists article {
+  margin-bottom: 15px;
+  scroll-margin-top: 68px;
+}
+.lists article.chosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--spot);
+}
+.chordname small {
+  min-width: 26px;
+}
+.chordname h2 {
+  font-size: 28px;
+}
+.spelling {
+  margin: 12px auto 4px;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 650;
+}
+.transport {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--page);
+  padding: 12px 0;
+  font-size: 14px;
+}
+.lists .piano {
+  max-width: 500px;
+}
+.lists article .tools {
+  margin-top: 14px;
+}
+.addline {
+  margin-top: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.addline a {
+  color: var(--accent);
+  font-weight: bold;
+}
+@media (max-width: 700px) {
+  .mobilelist {
+    display: flex;
+    margin-top: 12px;
+    background: var(--paper);
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--edge);
+  }
+  .mobilelist svg:last-child {
+    margin-left: auto;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  .lists article,
+  .editor {
+    padding: 12px;
+  }
+  nav button {
+    padding: 9px;
+  }
+  .transport button {
+    padding: 9px 6px;
+  }
+}
+@media (max-width: 370px) {
+  .logo img {
+    width: 26px;
+  }
+  .logo {
+    font-size: 14px;
+  }
+  nav button {
+    padding: 8px 6px;
+  }
+  .transport {
+    font-size: 12px;
+  }
+}

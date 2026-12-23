@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { route, roots, rootName, chords, notes } from "./src/music.ts";
-const base = "/KeyboardChords/";
+const base = "/keyboardchords/";
 const origin = "https://mcronberg.github.io";
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
@@ -31,7 +31,8 @@ function page(da: boolean, r = -1, id = "", path = route(da, r, id)) {
         ? da
           ? "Akkorder på klaver"
           : "Piano chord finder"
-        : name + (da ? " på klaver" : " piano chords")) + " | Keyboard Chords";
+        : name + (da ? " på klaver" : " piano chords")) +
+    (da ? " | Klaverbecifringer" : " | Keyboard Chords");
   const desc =
     (t
       ? name +
@@ -110,6 +111,7 @@ const files = [
   "icon.svg",
   "icon-192.png",
   "icon-512.png",
+  ...readdirSync("dist/piano").map((s) => "piano/" + s),
   ...readdirSync("dist/assets").map((s) => "assets/" + s),
 ];
 const version = createHash("sha256")
