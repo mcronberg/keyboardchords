@@ -139,6 +139,42 @@ try {
   await page.waitForFunction(
     () => document.querySelector(".jam .piano text")?.textContent === "G",
   );
+  const tempo = page.locator(".jam select[aria-label=Tempo]");
+  for (const [id, bars, size] of [
+    ["2", ["C", "G", "Am", "F"], 3],
+    ["3", ["Dm7", "G7", "Cmaj7", "Cmaj7"], 4],
+    [
+      "4",
+      ["C7", "C7", "C7", "C7", "F7", "F7", "C7", "C7", "G7", "F7", "C7", "G7"],
+      4,
+    ],
+  ]) {
+    await page.locator(".exercise select").selectOption(id);
+    await page.waitForSelector(".strike");
+    assert.deepEqual(
+      await page.locator(".barstrip button").allTextContents(),
+      bars,
+    );
+    await tempo.selectOption("100");
+    assert.equal(
+      await page.locator(".jam audio").evaluate((a) => a.playbackRate),
+      1.25,
+    );
+    assert.equal(await page.locator(".jam .piano text").count(), 1);
+    await switchMode(0);
+    await tempo.selectOption("120");
+    assert.equal(
+      await page.locator(".jam audio").evaluate((a) => a.playbackRate),
+      1.5,
+    );
+    assert.equal(await page.locator(".jam .piano text").count(), size);
+    await page.locator(".barstrip button").last().click();
+    await shot("exercise" + id);
+    await page.waitForFunction(
+      () => document.querySelector(".jam audio").currentTime < 1,
+    );
+    await switchMode(1);
+  }
   await page.goto(root + "en/chords/f-sharp/m7/");
   await page.waitForSelector(".staff svg");
   assert.equal(await page.locator("h1").innerText(), "F♯m7");

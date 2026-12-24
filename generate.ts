@@ -53,7 +53,8 @@ function page(da: boolean, r = -1, id = "", path = route(da, r, id)) {
           ? "Akkorder på klaver"
           : "Piano chord finder"
         : name + (da ? " på klaver" : " piano chords")) +
-    " | " + brand;
+    " | " +
+    brand;
   const desc =
     (t
       ? name +
@@ -133,9 +134,7 @@ const files = [
   "icon.svg",
   "app-qr.svg",
   "loop.wav",
-  "major-notes.mp3",
-  "minor-notes.mp3",
-  "minor-chords.mp3",
+  ...readdirSync("dist").filter((file) => file.endsWith(".mp3")),
   "icon-192.png",
   "icon-512.png",
   ...readdirSync("dist/piano").map((s) => "piano/" + s),

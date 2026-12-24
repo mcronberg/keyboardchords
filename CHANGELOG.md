@@ -1,5 +1,10 @@
 # Ændringer
 
+## 0.7.0
+
+- Tre nye klaverøvelser i Spil med med pop, jazz og 12-takters blues.
+- Alle fem øvelser kan også spilles ved 100 og 120 BPM.
+
 ## 0.6.0
 
 - Vælg mellem C-dur og C-mol i Spil med, og skift mellem hele akkorder og én tone ad gangen.

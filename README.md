@@ -18,7 +18,9 @@ Brug listeikonet til at oprette en navngivet akkordfølge. Indsæt becifringer a
 
 ## Lyd
 
-Begge øvelser har to indspilninger fra OpenAI Sound. Vælg hele akkorder eller én tone ad gangen. Ved skift af spillemåde starter den aktuelle takt forfra. De tre ekstra optagelser ligger som MP3 i public og gemmes offline sammen med det oprindelige loop.
+Alle fem øvelser har to indspilninger fra OpenAI Sound. Vælg hele akkorder eller én tone ad gangen. Ved skift af spillemåde starter den aktuelle takt forfra. Lydfilerne gemmes offline. Vælg 60, 70, 80, 100 eller 120 BPM.
+
+De tre nye øvelser bygger på [poprundgangen I–V–vi–IV](https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression), [jazzens ii–V–I](https://www.pianoscales.org/jazz.html) og [12-takters blues](https://www.pianoscales.org/12-bar-blues.html). Optagelsernes lydstyrke er tilpasset. I bluesoptagelsen med hele akkorder er anden takt erstattet af en C7-takt fra samme optagelse.
 
 I [Spil med](https://mcronberg.github.io/keyboardchords/da/#play) kan man høre et klaverloop og følge akkorderne på skærmen. Optagelsen i public/loop.wav er genereret med OpenAI Sound. Visningen følger lydfilens afspilningstid. Tempoet kan ændres uden at skifte toneart.
 
