@@ -71,7 +71,7 @@ try {
   await page.locator(".openLoop").click();
   await page.locator(".startLoop").click();
   await page.waitForSelector(".strike");
-  await page.locator(".jam select").selectOption("60");
+  await page.locator(".jam select[aria-label=Tempo]").selectOption("60");
   assert.equal(
     await page.locator(".jam audio").evaluate((a) => a.playbackRate),
     0.75,
@@ -87,6 +87,58 @@ try {
     () => document.querySelector(".jam audio").currentTime < 1,
   );
   await page.getByText("C-dur", { exact: true }).waitFor();
+  await page.setViewportSize({ width: 375, height: 812 });
+  const switchMode = async (i) => {
+    await page.locator(".modes button").nth(i).click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".jam audio").readyState >= 3 &&
+        !document.querySelector(".jam audio").paused,
+    );
+  };
+  await switchMode(1);
+  await page.waitForSelector(".strike");
+  assert.equal(await page.locator(".jam .piano text").count(), 1);
+  await page.locator(".exercise select").selectOption("1");
+  await page.getByText("C-mol", { exact: true }).waitFor();
+  await page.waitForFunction(
+    () => document.querySelector(".jam audio").duration === 24,
+  );
+  assert.deepEqual(await page.locator(".barstrip button").allTextContents(), [
+    "Cm",
+    "Fm",
+    "B♭",
+    "E♭",
+    "A♭",
+    "Fm",
+    "G",
+    "Cm",
+  ]);
+  await page.locator(".barstrip button").nth(4).click();
+  await page.getByText("A♭-dur", { exact: true }).waitFor();
+  await shot("oneNote");
+  await switchMode(0);
+  await page.waitForSelector(".strike");
+  assert.deepEqual(
+    await page
+      .locator(".jam .piano text")
+      .allTextContents()
+      .then((x) => x.sort()),
+    ["A♭", "C", "E♭"],
+  );
+  assert.equal(
+    await page.locator(".jam audio").evaluate((a) => a.playbackRate),
+    0.75,
+  );
+  await shot("fullChord");
+  await switchMode(1);
+  await page.locator(".barstrip button").first().click();
+  await page.waitForFunction(
+    () => document.querySelector(".jam .piano text")?.textContent === "E♭",
+  );
+  await page.waitForFunction(
+    () => document.querySelector(".jam .piano text")?.textContent === "G",
+  );
   await page.goto(root + "en/chords/f-sharp/m7/");
   await page.waitForSelector(".staff svg");
   assert.equal(await page.locator("h1").innerText(), "F♯m7");

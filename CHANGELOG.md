@@ -1,5 +1,9 @@
 # Ændringer
 
+## 0.6.0
+
+- Vælg mellem C-dur og C-mol i Spil med, og skift mellem hele akkorder og én tone ad gangen.
+
 ## 0.5.0
 
 - Spil med viser klaverets tangenter og pulsen i takt med en gentaget klaveroptagelse. Vælg mellem tre tempi.

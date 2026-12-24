@@ -1091,3 +1091,73 @@ article {
     font-size: 13px;
   }
 }
+.exercise label {
+  width: 100%;
+  margin: 12px 0;
+  border: none;
+  font-weight: 650;
+}
+.exercise select {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  padding: 10px;
+  max-width: 76%;
+}
+.modes {
+  display: flex;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.modes button {
+  flex: 1;
+  font-size: 15px;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--spot);
+}
+.modes button:disabled {
+  opacity: 0.55;
+}
+.barstrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.now small span {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  margin-top: 3px;
+}
+.now .sounding {
+  color: var(--accent);
+  background: var(--spot);
+  font-weight: 800;
+}
+@media (max-width: 500px) {
+  .barstrip button {
+    font-size: 20px;
+    padding: 8px 0;
+  }
+  .modes button {
+    font-size: 14px;
+    padding: 10px 4px;
+  }
+  .jam p {
+    font-size: 14px;
+  }
+  .jam .now {
+    margin: 12px 0;
+  }
+  .jam .piano {
+    margin-bottom: 14px;
+  }
+  .jam h1 {
+    font-size: 28px;
+  }
+  .now small span {
+    padding: 3px 4px;
+  }
+}
