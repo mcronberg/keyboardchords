@@ -18,6 +18,8 @@ Brug listeikonet til at oprette en navngivet akkordfølge. Indsæt becifringer a
 
 ## Lyd
 
+I [Spil med](https://mcronberg.github.io/keyboardchords/da/#play) kan man høre et klaverloop og følge akkorderne på skærmen. Optagelsen i public/loop.wav er genereret med OpenAI Sound. Visningen følger lydfilens afspilningstid. Tempoet kan ændres uden at skifte toneart.
+
 De 14 enkelttoner i public/piano er fra [Versilian Community Sample Library](https://github.com/sgossner/VCSL) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Kilden er Grand Piano, Kawai, Sustains, v3_rr1_Player. Tonerne er afkortet til 5 sekunder med udtoning og gemt som MP3 i stereo med 128 kbit/s. Filnavnet angiver MIDI-tonen. De mellemliggende toner dannes ved at justere afspilningshastigheden.
 
 [Åbn akkordbogen](https://mcronberg.github.io/keyboardchords/)

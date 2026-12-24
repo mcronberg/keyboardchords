@@ -28,6 +28,8 @@ import {
 import { Piano, Staff, play } from "./Piano";
 import pkg from "../package.json";
 import { brand } from "./brand";
+import { Listen } from "./Listen";
+import { Headphones } from "lucide-react";
 import { NoteGuide } from "./NoteGuide";
 const profile = "https://github.com/mcronberg";
 const repository = profile + "/keyboardchords";
@@ -178,18 +180,28 @@ export default function App({
   function navigate(n: number) {
     if (n === tab) n = 0;
     location.hash =
-      n === 3 ? "notes" : n === 2 ? "list" : n === 1 ? "favorites" : "";
+      n === 4
+        ? "play"
+        : n === 3
+          ? "notes"
+          : n === 2
+            ? "list"
+            : n === 1
+              ? "favorites"
+              : "";
   }
   useEffect(() => {
     function sync() {
       setTab(
-        location.hash === "#notes"
-          ? 3
-          : location.hash === "#list"
-            ? 2
-            : location.hash === "#favorites"
-              ? 1
-              : 0,
+        location.hash === "#play"
+          ? 4
+          : location.hash === "#notes"
+            ? 3
+            : location.hash === "#list"
+              ? 2
+              : location.hash === "#favorites"
+                ? 1
+                : 0,
       );
       window.scrollTo(0, 0);
     }
@@ -211,17 +223,19 @@ export default function App({
   }, []);
   useEffect(() => {
     const heading =
-      tab === 3
-        ? guide
-        : tab === 2
-          ? lists
-          : tab === 1
-            ? L("Favoritter", "Favorites")
-            : c
-              ? name(r) + c.symbol + " · " + c.names[+!da]
-              : r >= 0
-                ? name(r) + L(" på klaver", " piano chords")
-                : L("Akkorder på klaver", "Piano chord finder");
+      tab === 4
+        ? L("Spil med", "Play along")
+        : tab === 3
+          ? guide
+          : tab === 2
+            ? lists
+            : tab === 1
+              ? L("Favoritter", "Favorites")
+              : c
+                ? name(r) + c.symbol + " · " + c.names[+!da]
+                : r >= 0
+                  ? name(r) + L(" på klaver", " piano chords")
+                  : L("Akkorder på klaver", "Piano chord finder");
     document.title = heading + " | " + brand;
   }, [tab, s.danish, s.prefer]);
   function change(p: Partial<typeof defaults>) {
@@ -415,7 +429,9 @@ export default function App({
         </div>
       </header>
       <main className="wrap">
-        {tab === 3 ? (
+        {tab === 4 ? (
+          <Listen da={da} s={s} back={() => navigate(0)} />
+        ) : tab === 3 ? (
           <NoteGuide da={da} s={s} back={() => navigate(0)} />
         ) : tab === 2 ? (
           <Lists s={s} da={da} back={() => navigate(0)} />
@@ -453,6 +469,14 @@ export default function App({
                 {search()}
               </div>
             </div>
+            <button className="openLoop" onClick={() => navigate(4)}>
+              <Headphones size={22} />
+              <strong>{L("Spil med", "Play along")}</strong>
+              <small>
+                {L("Hør akkorderne i takt", "Hear chords in rhythm")}
+              </small>
+              <ChevronRight size={18} />
+            </button>
             <div className="shortcuts">
               <button className="mobilelist" onClick={() => navigate(2)}>
                 <ListMusic size={20} />

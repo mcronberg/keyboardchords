@@ -67,6 +67,26 @@ try {
   await page.locator("select").first().selectOption("en");
   await page.waitForURL("**/en/chords/c/maj7/");
   await context.setOffline(true);
+  await page.goto(root + "da/");
+  await page.locator(".openLoop").click();
+  await page.locator(".startLoop").click();
+  await page.waitForSelector(".strike");
+  await page.locator(".jam select").selectOption("60");
+  assert.equal(
+    await page.locator(".jam audio").evaluate((a) => a.playbackRate),
+    0.75,
+  );
+  await page.locator(".barstrip button").nth(2).click();
+  await page.getByText("F-dur", { exact: true }).waitFor();
+  await page.locator(".startLoop").click();
+  assert.equal(await page.locator(".jam .piano rect").count(), 25);
+  await shot("jam");
+  await page.locator(".barstrip button").last().click();
+  await page.locator(".startLoop").click();
+  await page.waitForFunction(
+    () => document.querySelector(".jam audio").currentTime < 1,
+  );
+  await page.getByText("C-dur", { exact: true }).waitFor();
   await page.goto(root + "en/chords/f-sharp/m7/");
   await page.waitForSelector(".staff svg");
   assert.equal(await page.locator("h1").innerText(), "F♯m7");

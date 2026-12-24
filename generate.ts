@@ -132,6 +132,7 @@ const files = [
   "app.webmanifest",
   "icon.svg",
   "app-qr.svg",
+  "loop.wav",
   "icon-192.png",
   "icon-512.png",
   ...readdirSync("dist/piano").map((s) => "piano/" + s),

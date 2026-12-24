@@ -1,5 +1,9 @@
 # Ændringer
 
+## 0.5.0
+
+- Spil med viser klaverets tangenter og pulsen i takt med en gentaget klaveroptagelse. Vælg mellem tre tempi.
+
 ## 0.4.1
 
 - Appen hedder nu Alvin's App på begge sprog. Tidligere delte akkordfølger kan stadig importeres.

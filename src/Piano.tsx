@@ -28,7 +28,8 @@ export function Piano({
   fixedStart?: number;
 }) {
   const start = fixedStart ?? (hit ? Math.floor(ns[0].n / 12) * 12 : 0);
-  const count = hit ? 15 : ns.at(-1)!.n >= 13 ? 15 : 8;
+  const count =
+    hit || fixedStart !== undefined ? 15 : ns.at(-1)!.n >= 13 ? 15 : 8;
   let x = 0;
   const keys = Array.from({ length: count === 8 ? 13 : 25 }, (_, i) => {
     const n = start + i,
